@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitLoop — See it on you before you buy it</title>
+<meta name="description" content="FitLoop is a virtual fitting room powered by the Clothsy AI try-on API: compare garments on your own photo, get a size recommendation, and cut returns.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%237c3aed'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top">◉ FitLoop</a>
+  <nav>
+    <a href="#studio">Fitting room</a><a href="#catalog">Catalog</a><a href="#impact">Impact</a>
+    <a href="#retailers">For retailers</a><a href="#how">How it works</a>
+  </nav>
+  <span id="modeBadge" class="badge warn">checking API…</span>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <p class="kicker">HackTheFashion Global'26 · Try-On Commerce</p>
+    <h1>See it on <em>you</em> before you buy it.</h1>
+    <p class="lede">Online fashion is guesswork — and guesswork becomes returns. FitLoop puts a fitting
+    room on the product page: upload one photo, try up to three garments side by side with the
+    <strong>Clothsy AI try-on API</strong>, and get a size call before you check out.</p>
+    <div class="cta"><a class="btn primary" href="#studio">Open the fitting room</a>
+    <a class="btn" href="#impact">Why returns matter</a></div>
+    <ul class="stats">
+      <li><strong>~30%</strong><span>of online clothing orders are returned*</span></li>
+      <li><strong>&lt;30s</strong><span>typical Clothsy try-on result</span></li>
+      <li><strong>3 looks</strong><span>compared in one session</span></li>
+    </ul>
+    <p class="fine">*Industry estimate commonly cited for online apparel; your mileage varies by category and region.</p>
+  </div>
+  <figure class="heroArt">
+    <img src="garments/batik-shirt.png" alt="Batik mega-mendung shirt product image">
+    <figcaption>Catalogue piece: batik mega-mendung shirt — Indonesian craft, global fitting room.</figcaption>
+  </figure>
+</section>
+
+<section id="studio" class="panel">
+  <h2>1 · Your photo</h2>
+  <div class="grid2">
+    <div>
+      <label class="drop" id="drop">
+        <input type="file" id="personFile" accept="image/jpeg,image/png" hidden>
+        <span id="dropText">Drop a full-length photo here, or click to choose<br><small>JPEG/PNG, max 4 MB · one adult, facing the camera · re-encoded in your browser so camera metadata (GPS) is stripped</small></span>
+      </label>
+      <div class="row">
+        <button class="btn" id="useSample" type="button">Use sample illustration</button>
+        <button class="btn ghost" id="clearPhoto" type="button">Remove photo</button>
+      </div>
+      <label class="check"><input type="checkbox" id="consent"> I confirm the person in this photo is an <strong>adult</strong> who agreed to this virtual try-on, and I have the rights to use both images.</label>
+    </div>
+    <figure class="preview"><img id="personPreview" alt="Your uploaded photo preview"><figcaption id="personCap">No photo yet</figcaption></figure>
+  </div>
+
+  <h2>2 · Pick up to three garments <small class="muted">(compare = fewer wrong orders)</small></h2>
+  <div class="row filters" role="group" aria-label="Catalog filters">
+    <button class="chip on" data-f="all">All</button><button class="chip" data-f="top">Tops</button>
+    <button class="chip" data-f="dress">Dresses</button><button class="chip" data-f="outer">Outerwear</button>
+    <button class="chip" data-f="heritage">Heritage craft</button>
+    <label class="own">…or upload your own garment <input type="file" id="garmentFile" accept="image/jpeg,image/png"></label>
+  </div>
+  <div id="catalog" class="catalog" aria-live="polite"></div>
+
+  <h2>3 · Fit profile <small class="muted">(size guidance that cuts returns)</small></h2>
+  <form id="fitForm" class="fit">
+    <label>Height (cm)<input type="number" id="height" min="120" max="220" value="168"></label>
+    <label>Usual size
+      <select id="usual"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
+    <label>Between sizes?
+      <select id="between"><option value="0">No, my size fits</option><option value="1">Often too tight</option><option value="-1">Often too loose</option></select></label>
+    <label>Fit preference
+      <select id="pref"><option value="-1">Slim</option><option value="0" selected>Regular</option><option value="1">Relaxed / oversized</option></select></label>
+    <output id="fitOut" class="fitOut"></output>
+  </form>
+
+  <div class="row big">
+    <button class="btn primary xl" id="run" type="button">Try on selected garments</button>
+    <span id="runStatus" class="muted" role="status"></span>
+  </div>
+  <div id="results" class="results"></div>
+</section>
+
+<section id="impact" class="panel">
+  <h2>Returns are the real fitting room — and they are expensive</h2>
+  <p>Every returned parcel costs shipping both ways, inspection, repackaging and, too often, landfill.
+  A try-on that prevents even a fraction of wrong-size orders pays for itself. Estimate your store:</p>
+  <form class="fit" id="impactForm">
+    <label>Orders / month<input type="number" id="orders" value="2000" min="0"></label>
+    <label>Return rate %<input type="number" id="rrate" value="30" min="0" max="90"></label>
+    <label>Cost per return ($)<input type="number" id="rcost" value="12" min="0"></label>
+    <label>Returns avoided by try-on %<input type="number" id="avoid" value="25" min="0" max="90"></label>
+    <output id="impactOut" class="fitOut"></output>
+  </form>
+  <p class="fine">Illustrative calculator — assumptions are yours to change; CO₂ uses ≈2.5 kg per returned parcel round trip as a rough planning figure.</p>
+</section>
+
+<section id="retailers" class="panel">
+  <h2>For retailers: one button, server-side key</h2>
+  <div class="grid3">
+    <article><h3>Drop-in product page</h3><p>“See it on me” next to Add to cart. Garment image + product title go to your server; the Clothsy key never reaches the browser.</p></article>
+    <article><h3>Compare, don't guess</h3><p>Shoppers try three sizes or styles in one session and pick once — the exact behaviour that replaces bracket-ordering (buy 3, return 2).</p></article>
+    <article><h3>Honest AI labelling</h3><p>Every result is captioned “AI-generated try-on” on screen, and Clothsy embeds a machine-readable AI label in the image file itself.</p></article>
+  </div>
+</section>
+
+<section id="how" class="panel">
+  <h2>How it works (Clothsy AI try-on API)</h2>
+  <ol class="steps">
+    <li><strong>Upload</strong> — browser re-encodes your photo to JPEG (metadata stripped); our server sends it to <code>POST /api/v1/images</code> and gets a 24-hour image id.</li>
+    <li><strong>Start</strong> — <code>POST /api/v1/tryons</code> with person + garment ids, product title, <code>consent: true</code> and an idempotency key, so a retry never double-charges a credit.</li>
+    <li><strong>Poll</strong> — <code>GET /api/v1/tryons/{id}</code> every 2.5 s until <code>success</code>; failed try-ons refund the credit automatically.</li>
+    <li><strong>Show</strong> — result image with before/after slider, size recommendation and return-risk note. Credits are checked via <code>GET /api/v1/account</code>.</li>
+  </ol>
+  <p id="creditLine" class="muted"></p>
+  <details><summary>Privacy &amp; responsible use</summary>
+    <p>Only adults, only with consent, never minors. Photos are sent to the Clothsy try-on service only to
+    generate your preview; uploaded image ids expire after 24 hours. Results are previews — fit, colour
+    and drape may differ from the real garment. Nothing here is meant to deceive: every result is labelled AI-generated.</p>
+  </details>
+</section>
+</main>
+<footer>FitLoop · Built for HackTheFashion Global'26 on the Clothsy AI try-on API · Track: Try-On Commerce ·
+<span id="footMode"></span></footer>
+<script src="app.js"></script>
+</body>
+</html>

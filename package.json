@@ -1,0 +1,3 @@
+{"name":"fitloop","version":"1.0.0","type":"module","private":true,
+ "description":"FitLoop — virtual fitting room on the Clothsy AI try-on API (HackTheFashion Global'26)",
+ "scripts":{"start":"node server.js","test":"node tests/smoke.mjs"},"engines":{"node":">=18"}}
